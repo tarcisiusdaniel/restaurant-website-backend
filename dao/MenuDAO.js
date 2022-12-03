@@ -22,7 +22,7 @@ export default class MenuDao {
             cursor = await menuCollection.find();
             const menu = await cursor.toArray();
 
-            return menu[0];
+            return menu;
 
         } catch(e){
             console.error(`Something went wrong in getMenu: ${e}`);
