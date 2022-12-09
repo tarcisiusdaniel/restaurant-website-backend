@@ -19,7 +19,7 @@ Initially we had both frontend and backend setup in the same repo. However, our 
 
 
 ## Iteration 2: 
-For our second iteration into the project, Kevin made modifications to the json of the Mongodb file. Originally, the file contained over thousands of entries each non descriptive names and item description and had stock photos that were not very restaurant-like. We decided to trim down the json so that it was at a more mangable size as well as renamed/reworded the name and description of the items, as well created links to new images that would suit the website that we are creating better.
+For our second iteration into the project, Kevin made modifications to the json of the Mongodb file. Originally, the file contained over thousands of entries each non descriptive names and item description and had stock photos that were not very restaurant-like. We decided to trim down the json so that it was at a more mangable size as well as renamed/reworded the name and description of the items, as well created links to new images that would suit the website that we are creating better. We also created the APIs necessary for carting and checking out system.
 
 #### Screenshots
 
