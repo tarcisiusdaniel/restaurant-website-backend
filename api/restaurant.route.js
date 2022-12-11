@@ -10,6 +10,7 @@ router.route("/menu").get(MenuController.apiGetMenuItems);
 router.route("/menu/category/:category").get(MenuController.apiGetMenuItemsByCategory);
 
 router.route("/checkout").post(OrderController.apiCheckout);
+
 router.route("/cart/:userId").get(CartController.apiGetCart);
 router.route("/cart").put(CartController.apiUpdateCart);
 router.route("/cart/delete").delete(CartController.apiDeleteCart);
