@@ -19,6 +19,23 @@ export default class CartController {
         }
     }
 
+
+    static async apiGetFoodInCart(req, res, next) {
+        try {
+            let id = req.query.userId;
+            let cart = await CartDAO.getFoodInCart(id);
+            if (!cart) {
+                res.status(400).json({ error: "not found"});
+                return;
+            }
+            res.json(cart);
+        } catch(e) {
+            console.log(`API, ${e}`);
+            res.status(500).json({ error: e });
+        }
+
+        }
+
     static async apiUpdateCart(req, res, next) {
         try {
             let cartResponse;
@@ -69,4 +86,24 @@ export default class CartController {
             res.status(500).json({ error: e.message });
         }
     }
+
+
+    static async apiDeleteItem(req, res, next) {
+        try {
+            const userId = req.params.userId;
+            const itemId = req.query.itemId;
+            let items = await MenuDao.deleteFavorites(userId, itemId);
+            if (!items) {
+                res.status(400).json({ error: "not found"});
+                return;
+            }
+            res.json(items);
+        } catch(e) {
+            console.log(`API, ${e}`);
+            res.status(500).json({ error: e });
+        }
+
+        }
+
+
 }
