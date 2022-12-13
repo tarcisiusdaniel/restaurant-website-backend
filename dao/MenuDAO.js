@@ -16,10 +16,14 @@ export default class MenuDao {
         }
     }
 
-    static async getMenu(){
+    static async getMenu({filters} = {}){
         let cursor;
+        let query;
+        if (filters) {
+            query = {$text : {$search: filters['name']}}
+        }
         try{
-            cursor = await menuCollection.find();
+            cursor = await menuCollection.find(query);
             const menu = await cursor.toArray();
 
             return menu;

@@ -2,8 +2,12 @@ import MenuDAO from '../dao/MenuDAO.js';
 
 export default class MenuController {
     static async apiGetMenuItems(req, res, next) {
+        let filters = {}
+        if (req.query.name) {
+            filters.name = req.query.name;
+        }
         try {
-            let food = await MenuDAO.getMenu();
+            let food = await MenuDAO.getMenu(filters);
 
             if (!food) {
                 res.status(404).json({ error: "not found" });
