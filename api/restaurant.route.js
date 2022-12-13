@@ -7,6 +7,9 @@ const router = express.Router();
 
 // router.route("/").get();
 router.route("/menu").get(MenuController.apiGetMenuItems);
+router.route("/menu/:itemName").get(MenuController.apiGetMenuItems);
+
+// router.route("/menu/${filters}").get(MenuController.apiGetMenuItems);
 router.route("/menu/category/:category").get(MenuController.apiGetMenuItemsByCategory);
 
 router.route("/checkout").post(OrderController.apiCheckout);
