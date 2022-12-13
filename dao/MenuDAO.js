@@ -10,20 +10,27 @@ export default class MenuDao {
         }
         try {
             menuCollection = await conn.db(process.env.MENU_NS).collection('menu');
+            menuCollection.createIndex({name: "text"});
         }
         catch(e) {
             console.error(`Unable to connect in MenuDAO: ${e}`);
         }
     }
 
-    static async getMenu({filters} = {}){
+    static async getMenu(filters){
         let cursor;
-        let query;
-        if (filters) {
-            query = {$text : {$search: filters['name']}}
-        }
         try{
-            cursor = await menuCollection.find(query);
+            if (filters["keyword"]) {
+                // let query = {$text : {$search: filters['name']}};
+                let keyword = filters["keyword"];
+                console.log("keyword: ", filters["keyword"]);
+                let query = { items: { $elemMatch: {name: {$regex: keyword}}}};
+                console.log("query: ", query);
+                cursor = await menuCollection.find(query);
+            }
+            else{
+                cursor = await menuCollection.find();
+            }
             const menu = await cursor.toArray();
 
             return menu;

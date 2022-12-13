@@ -3,8 +3,8 @@ import MenuDAO from '../dao/MenuDAO.js';
 export default class MenuController {
     static async apiGetMenuItems(req, res, next) {
         let filters = {}
-        if (req.query.name) {
-            filters.name = req.query.name;
+        if (req.params.keyword) {
+            filters.keyword = req.params.keyword;
         }
         try {
             let food = await MenuDAO.getMenu(filters);
