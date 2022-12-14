@@ -88,10 +88,10 @@ export default class MenuDao {
 
     static async deleteCart(userId) {
         try {
-            const filterCart = {
+            const deleteCart = await cartCollection.deleteOne({
                 user_id: userId
-            }
-            return await cartCollection.deleteOne(filterCart);
+            });
+            return deleteCart;
         } catch(e) {
             console.error(`Unable to delete review: ${e}`);
             return { error: e };

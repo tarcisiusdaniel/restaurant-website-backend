@@ -66,7 +66,7 @@ export default class CartController {
         try {
             const userId = req.body.user_id;
 
-            const cartDeleteResponse = await ReviewsDAO.deleteReview(
+            const cartDeleteResponse = await CartDAO.deleteCart(
                 userId
             );
 
@@ -75,8 +75,8 @@ export default class CartController {
             if (error) {
                 res.status(500).json({ error: "Unable to delete cart." });
             } else {
-                if (reviewDeleteResponse.deletedCount < 1) {
-                    res.status(500).json({ status: "no cart is deleted." });
+                if (cartDeleteResponse.deletedCount < 1) {
+                    res.status(500).json({ status: "No cart is deleted." });
                 }
                 else {
                     res.json({ status: "success" });
