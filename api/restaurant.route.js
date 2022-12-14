@@ -8,6 +8,8 @@ const router = express.Router();
 // router.route("/").get();
 router.route("/menu").get(MenuController.apiGetMenuItems);
 router.route("/menu/:keyword").get(MenuController.apiGetMenuItems);
+router.route("/searchitem/:keyword").get(MenuController.apiGetSearchItems);
+router.route("/search/:id").get(MenuController.apiGetSearchById);
 router.route("/menu/category/:category").get(MenuController.apiGetMenuItemsByCategory);
 
 router.route("/checkout").post(OrderController.apiCheckout);

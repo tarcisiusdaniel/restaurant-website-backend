@@ -2,18 +2,20 @@ import mongodb from "mongodb";
 const ObjectId = mongodb.ObjectId
 
 let menuCollection;
+let searchCollection;
 
 export default class MenuDao {
     static async injectDB(conn) {
-        if (menuCollection) {
+        if (menuCollection && searchCollection) {
             return;
         }
         try {
             menuCollection = await conn.db(process.env.MENU_NS).collection('menu');
-            menuCollection.createIndex({name: "text"});
+            searchCollection = await conn.db(process.env.MENU_NS).collection('search_item');
+            // menuCollection.createIndex({name: "text"});
         }
         catch(e) {
-            console.error(`Unable to connect in MenuDAO: ${e}`);
+            console.error(`Unable to connect in MenuDAO or SearchDAO: ${e}`);
         }
     }
 
@@ -37,6 +39,44 @@ export default class MenuDao {
 
         } catch(e){
             console.error(`Something went wrong in getMenu: ${e}`);
+            throw e;
+        }
+    }
+
+
+    static async getSearchItem(item){
+        let cursor;
+        try{
+            if (item["keyword"]) {
+                // console.log("item['keyword']: ", item["keyword"]);
+                let query = {name: {$regex: item["keyword"]}};
+                
+                cursor = await searchCollection.find(query);
+            }
+            const menu = await cursor.toArray();
+
+            return menu;
+
+        } catch(e){
+            console.error(`Something went wrong in getSearchItem: ${e}`);
+            throw e;
+        }
+    }
+
+    static async getSearchID(item){
+        let cursor;
+        try{
+            if (item["id"]) {
+                // console.log("item['id']: ", item["id"]);
+                
+                cursor = await searchCollection.find(item);
+            }
+            const menu = await cursor.toArray();
+
+            return menu;
+
+        } catch(e){
+            console.error(`Something went wrong in getSearchItem: ${e}`);
             throw e;
         }
     }

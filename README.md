@@ -30,9 +30,13 @@ For the database and our website, we will be using the id, name, desc, and img l
 While we were deciding on what details to include, the images were not originally going to be added. However, asking further planning, we decided that including the images might be important depending on what we wanted for the last iteration 3 release to look like
 
 ## Iteration 3:
-
+- Kevin: implemented function deleteCart, research and implement search function by adding filter and update corresponding controllers for getMenu function so that customers can search by typing name of the food
+- Xinyu: added route, controller and and dao for getSearchItem and getSearchID so that customers can search food by id as well as by typing substring of a given food
 
 #### Screenshots
-
+![searchByName1](./screenshots/searchByName1.png)
+![searchByName2](./screenshots/searchByName2.png)
+![searchByID](./screenshots/searchByID.jpg)
 
 #### Problems and Challenges
+The object we are trying to get is imbedded as a list inside of the foodCategory object, so it keeps returning the entire foodCategory, we resolve it by creating a new collection with plain layout for each food so that we can return specific food given the id or food name.
