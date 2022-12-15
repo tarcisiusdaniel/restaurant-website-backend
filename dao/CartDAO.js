@@ -1,3 +1,7 @@
+import MenuDAO from '../dao/MenuDAO.js';
+import mongodb from "mongodb";
+const ObjectId = mongodb.ObjectId
+
 let cartCollection;
 
 export default class MenuDao {
@@ -12,7 +16,7 @@ export default class MenuDao {
             console.error(`Unable to connect in CartDAO: ${e}`);
         }
     }
-
+    
     static async getCart(userId) {
         let cursor;
         try {
@@ -23,13 +27,46 @@ export default class MenuDao {
             const cart = await cursor.toArray();
             // console.log(favorites);
             // console.log("from getFav DAO");
-            // console.log(cart);
+             console.log("print"+ cart);
             return cart;
         } catch(e) {
             console.error(`Something went wrong in getFavorites: ${e}`);
             throw e;
         }
     }
+
+
+    //get item from menu
+    static async getItems(id) {
+        let cursor;
+        try {
+            cursor = await cartCollection.find({
+                _id: id
+            });
+            const items = await cursor.toArray();
+            return items[0];
+        } catch(e) {
+            console.error(`Something went wrong in getItems: ${e}`);
+            throw e;
+        }
+    }
+
+
+    //get all items in Cart
+    static async getFoodInCart(userId) {
+        const cartResponse = await this.getItems(id);
+        try {
+    
+            const cartItems = await MenuDAO.getMenu({filters: {"ids": cartResponse.items.map(id=> new ObjectId(id))}});
+            console.log(cartItems);
+            return cartItems;
+
+        } catch(e) {
+            console.error(`Something went wrong in getCartItems: ${e}`);
+            throw e;
+        }
+    }
+
 
     static async updateCart(userId, items, totalPrice) {
         try {
@@ -51,13 +88,27 @@ export default class MenuDao {
 
     static async deleteCart(userId) {
         try {
-            const filterCart = {
+            const deleteCart = await cartCollection.deleteOne({
                 user_id: userId
-            }
-            return await cartCollection.deleteOne(filterCart);
+            });
+            return deleteCart;
         } catch(e) {
             console.error(`Unable to delete review: ${e}`);
             return { error: e };
         }
+    }
+
+    static async deleteItem(userId, itemId) {
+        try {
+            return await cartCollection.updateOne(
+                {_id: userId },
+                { $pull: { items: itemId }},
+            );
+        }
+        catch (e) {
+            console.error(`Unable to delete item: ${e}`)
+            return { error: e };
+        }
+
     }
 }
