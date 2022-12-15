@@ -40,7 +40,7 @@ A search result that returns a list of matching search objects: 'me'
 ![searchByName2](./screenshots/searchByName2.png)
 A search result that returns only one matching name search: 'Calamari'
 ![searchByID](./screenshots/searchByID.jpg)
-A search result that returns only one matching id search: 'Calamari'
+A search result that returns only one matching id search: 'chip-dip'
 
 #### Problems and Challenges
 The object we were trying to get was imbedded in a list inside of the foodCategory object, so rather than returning the element inside of the list, when a match was found, the entire foodCategory was returned which was counter-intuitive for a search function. We resolved it by creating a new collection with individual menu objects for each food so that we can return specific food given their id or name.
