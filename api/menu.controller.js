@@ -54,7 +54,7 @@ export default class MenuController {
                 res.status(404).json({ error: "not found" });
                 return;
             }
-            res.json(searchItem);
+            res.json(searchItem[0]);
          } catch(e) {
             console.log(`API, ${e}`);
             res.status(500).json({ error: e });
